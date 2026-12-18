@@ -209,6 +209,11 @@ properties:
       ref_genes:
         type: string
         description: gene information file from the UCSC database
+      target_bed:
+        type: string
+        description: >
+          bed file with the regions JuLI searches for fusions (TargetBed), e.g. the output of juli_target_bed.
+          Empty (default) searches the whole genome
 
   juli_annotate:
     type: object
@@ -258,6 +263,32 @@ properties:
       total_support_limit:
         type: integer
         description: filter fusions based on total number of read support (default = 0)
+
+  juli_target_bed:
+    type: object
+    description: parameters for juli_target_bed
+    properties:
+      benchmark_repeats:
+        type: integer
+        description: set number of times benchmark should be repeated
+      container:
+        type: string
+        description: name or path to docker/singularity container
+      cosmic:
+        type: string
+        description: cosmic fusion export whose fusion genes make up the bed (default = juli_annotate cosmic)
+      extra_genes:
+        type: array
+        items:
+          type: string
+        description: >
+          additional gene symbols to include, e.g. current names of genes listed under old symbols in the cosmic file
+      padding:
+        type: integer
+        description: number of bases added on both sides of each gene (default = 10000)
+      ref_genes:
+        type: string
+        description: gene information file from the UCSC database (default = juli_call ref_genes)
 
   star_fusion:
     type: object

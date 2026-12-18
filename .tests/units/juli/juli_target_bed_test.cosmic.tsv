@@ -1,0 +1,5 @@
+id_sample	Sample name	Primary site	Site subtype 1	Site subtype 2	Site subtype 3	Primary histology	Histology subtype 1	Histology subtype 2	Histology subtype 3	Fusion ID	Translocation Name	Fusion Type	PUBMED_PMID	ID_STUDY
+1	S1	lung				carcinoma				1	EML4{ENST00000318522}:r.1_929_ALK{ENST00000389048}:r.4080_6220			
+2	S2	bone				sarcoma				2	ACTB{ENST00000331789}:r.1_555+5_oACTB{ENST00000331789}:r.461_555+119_GLI1{ENST00000228682}:r.626-349_3613			
+3	S3	lung				carcinoma				3	KIF5B{ENST00000302418}:r.1_2229+2500_2229+2522RET{ENST00000355710}:r.2369_5659			
+4	S4	lung				carcinoma				4				

@@ -4,7 +4,7 @@ import re
 
 log = logging.getLogger()
 
-CHROMOSOMES = re.compile(r"^chr([0-9]+|X|Y)$")
+CHROMOSOMES = re.compile(r"^(chr)?([0-9]+|X|Y)$")
 
 
 def get_cosmic_genes(cosmic_file):
@@ -24,7 +24,7 @@ def get_cosmic_genes(cosmic_file):
 
 def get_gene_regions(ref_genes_file, genes):
     """Regions (chrom, txStart, txEnd) of all transcripts of the genes in a UCSC refGene table,
-    restricted to chr1-22, chrX and chrY. Returns the regions and the genes that were found."""
+    restricted to chromosomes 1-22, X and Y, with or without the chr prefix. Returns the regions and the genes that were found."""
     regions = []
     found = set()
     for line in ref_genes_file:
@@ -56,6 +56,8 @@ def create_target_bed(cosmic_file, ref_genes_file, bed_file, extra_genes, paddin
     log.info(f"{len(genes)} genes, {len(found)} found in the gene file")
     if missing:
         log.warning(f"{len(missing)} genes not found in the gene file: {' '.join(missing)}")
+    if not regions:
+        raise ValueError(f"None of the {len(genes)} fusion genes were found on chromosomes 1-22, X or Y in the gene file")
     bed = pad_and_merge(regions, padding)
     for chrom, start, end in bed:
         bed_file.write(f"{chrom}\t{start}\t{end}\n")

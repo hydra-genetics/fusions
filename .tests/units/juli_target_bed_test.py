@@ -33,6 +33,7 @@ class TestJuliTargetBed(unittest.TestCase):
         self.assertEqual(
             bed,
             [
+                ("10", 32287938, 32355371),
                 ("chr10", 43562516, 43635799),
                 ("chr12", 57843917, 57876047),
                 ("chr15", 34626000, 34657000),
@@ -41,4 +42,10 @@ class TestJuliTargetBed(unittest.TestCase):
                 ("chr7", 5556778, 5580340),
             ],
         )
-        self.assertEqual(bed_file.getvalue().splitlines()[0], "chr10\t43562516\t43635799")
+        self.assertEqual(bed_file.getvalue().splitlines()[0], "10\t32287938\t32355371")
+
+    def test_create_target_bed_no_regions(self):
+        bed_file = io.StringIO()
+        with open(REF_GENES) as ref_genes_file, self.assertRaises(ValueError):
+            create_target_bed(io.StringIO("Translocation Name\n"), ref_genes_file, bed_file, ["NOTAGENE"], 10000)
+        self.assertEqual(bed_file.getvalue(), "")

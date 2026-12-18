@@ -298,6 +298,9 @@ properties:
           bai:
             type: string
             description: bam index file
+          target_bed:
+            type: string
+            description: optional bed file with the regions JuLI searches for fusions
       output:
         type: object
         description: list of outputs
@@ -346,6 +349,28 @@ properties:
           fusions:
             type: string
             description: filtered list of annotated fusions
+
+  juli_target_bed:
+    type: object
+    description: input and output parameters for juli_target_bed
+    properties:
+      input:
+        type: object
+        description: list of inputs
+        properties:
+          cosmic:
+            type: string
+            description: cosmic fusion export
+          ref_genes:
+            type: string
+            description: gene information file from the UCSC database
+      output:
+        type: object
+        description: list of outputs
+        properties:
+          bed:
+            type: string
+            description: padded and merged regions of all cosmic fusion genes, for juli_call target_bed
 
   star_fusion:
     type: object

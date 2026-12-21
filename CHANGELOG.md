@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/hydra-genetics/fusions/compare/v0.3.2...v0.4.0) (2026-12-21)
+
+
+### Features
+
+* optional TargetBed for juli_call, built from COSMIC fusion genes by juli_target_bed ([04b2570](https://github.com/hydra-genetics/fusions/commit/04b2570c4fa81845d71554926bc6671e6c738fff))
+* possibility to call Juli dna fusions with bed file ([1014b01](https://github.com/hydra-genetics/fusions/commit/1014b016b463583fcd9097a873e0d1794d39e48a))
+
+
+### Bug Fixes
+
+* allow chromosome names without chr prefix and fail on an empty juli target bed ([9db3fa5](https://github.com/hydra-genetics/fusions/commit/9db3fa54365ec63157cbd0ea0f18224157ca092f))
+
 ## [0.3.2](https://github.com/hydra-genetics/fusions/compare/v0.3.1...v0.3.2) (2026-04-15)
 
 

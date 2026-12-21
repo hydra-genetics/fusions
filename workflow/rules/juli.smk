@@ -99,6 +99,8 @@ rule juli_filter:
     output:
         fusions=temp("fusions/juli_call/{sample}_{type}.annotated.filtered.txt"),
     params:
+        any_partner_introns=config.get("juli_filter", {}).get("any_partner_introns", {}),
+        any_partner_skip_regions=config.get("juli_filter", {}).get("any_partner_skip_regions", []),
         cosmic_filter=config.get("juli_filter", {}).get("cosmic_filter", True),
         discordant_limit=config.get("juli_filter", {}).get("discordant_limit", 0),
         split_reads_limit=config.get("juli_filter", {}).get("split_reads_limit", 0),

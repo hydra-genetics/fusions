@@ -210,7 +210,10 @@ Annotated fusions called in DNA data by JuLI.
 ---
 
 ## [juli_filter](https://github.com/hydra-genetics/fusions/blob/develop/workflow/scripts/filter_juli.py)
-Filter fusions called in DNA data by JuLI.
+Filter fusions called in DNA data by JuLI. By default only fusions with a COSMIC annotation are kept. With
+`any_partner_introns`, in-frame fusions of a listed 3' gene with any 5' partner are also kept, if the break in the 3' gene
+is in one of the listed introns, e.g. BRAF introns 7-10 where the kinase domain is retained. Known artefact breakpoints
+can be excluded from this with `any_partner_skip_regions`.
 
 ### :snake: Rule
 

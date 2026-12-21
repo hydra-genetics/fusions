@@ -1,0 +1,9 @@
+ChrA	BreakA	OriA	DisA	SplitA	ChrB	BreakB	OriB	DisB	SplitB	Event	GeneA	StrGeneA	GeneB	StrGeneB	InfoA	InfoB	Direction	Frame	Cosmic
+chr2	29447000	1	8	11	chr2	152200000	1	0	0	Inversion	ALK	-	TNFAIP6	+	NM_004304_Intron(19/28)_Frame(1)	NM_007115_Intron(5/5)_Frame(1)	TNFAIP6->ALK	Inframe	
+chr2	30053808	1	19	121	chr8	133600000	1	0	0	Interchromosomal_translocation	ALK	-	LRRC6	-	NM_004304_Intron(1/28)_Frame(1)	NM_012472_Intron(4/12)_Frame(1)	LRRC6->ALK	Inframe	
+chr6	4000000	1	6	6	chr7	140497000	1	0	0	Interchromosomal_translocation	PRPF4B	+	BRAF	-	NM_003913_Intron(3/13)_Frame(2)	NM_004333_Intron(7/17)_Frame(2)	PRPF4B->BRAF	Possible_Inframe	
+chr7	101930000	1	5	5	chr7	140497000	1	0	0	Inversion	SH2B2	+	BRAF	-	NM_020979_Intron(4/7)_Frame(1)	NM_004333_Intron(7/17)_Frame(2)	SH2B2->BRAF	Outframe	
+chr7	140497000	1	5	5	chr6	4000000	1	0	0	Interchromosomal_translocation	BRAF	-	PRPF4B	+	NM_004333_Intron(7/17)_Frame(2)	NM_003913_Intron(3/13)_Frame(2)	BRAF->PRPF4B	Inframe	
+chr2	29447000	1	5	5	chr4	183934636	1	0	0	Interchromosomal_translocation	ALK	-	Flanking_FAM92A1P2	+	NM_004304_Intron(19/28)_Frame(1)		Flanking_FAM92A1P2->ALK	Inframe	
+chr8	32400000	1	6	13	chr4	65000000	1	0	0	Interchromosomal_translocation	NRG1	+	CDH7	+	NM_013962_Intron(1/4)_Frame(1)	NM_004361_Intron(3/11)_Frame(1)	CDH7->NRG1	Inframe	
+chr21	39879959	1	7	16	chr5	35770153	1	0	0	Interchromosomal_translocation	ERG	-	SPEF2	+	NM_001243432_Intron(3/11)_Frame(0)	NM_024867_Intron(10/36)_Frame(0)	SPEF2->ERG	Inframe	

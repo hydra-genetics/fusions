@@ -1,0 +1,11 @@
+bin	name	chrom	strand	txStart	txEnd	cdsStart	cdsEnd	exonCount	exonStarts	exonEnds	score	name2
+0	NM_1	chr2	-	29415639	30144477	0	0	1	0,	0,	0	ALK
+0	NM_2	chr2	+	42396489	42559688	0	0	1	0,	0,	0	EML4
+0	NM_3	chr2	+	42472000	42600000	0	0	1	0,	0,	0	EML4
+0	NM_4	chr7	-	5566778	5570340	0	0	1	0,	0,	0	ACTB
+0	NM_5	chr12	+	57853917	57866047	0	0	1	0,	0,	0	GLI1
+0	NM_6	chr6_cox_hap2	+	100	200	0	0	1	0,	0,	0	GLI1
+0	NM_7	chr10	+	43572516	43625799	0	0	1	0,	0,	0	RET
+0	NM_8	chr15	+	34636000	34647000	0	0	1	0,	0,	0	NUTM1
+0	NM_9	chr1	+	5000	6000	0	0	1	0,	0,	0	TP53X
+0	NM_10	10	-	32297938	32345371	0	0	1	0,	0,	0	KIF5B

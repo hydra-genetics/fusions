@@ -60,6 +60,12 @@ juli_call:
   ref_genes: "reference/refGene_hg19.txt"
   target_bed: "fusions/juli_target_bed/juli_target_bed.bed"
 
+juli_filter:
+  cosmic_filter: true  # keep only calls with a COSMIC annotation
+  discordant_limit: 0
+  split_reads_limit: 0
+  total_support_limit: 0
+
 juli_target_bed:
   extra_genes:
     - NUTM1

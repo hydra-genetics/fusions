@@ -162,7 +162,9 @@ Simple filter of the DNA fusions called by gene_fuse based on the number of uniq
 ---
 
 ## [juli_call](https://github.com/sgilab/JuLI)
-Call fusions in DNA data. 
+Call fusions in DNA data. By default JuLI searches the whole genome. With `target_bed` set, for example to the
+output of [juli_target_bed](#juli_target_bed), JuLI only reads the regions in the bed file, which makes it much faster.
+Only fusions with both breakpoints inside the bed regions can then be found.
 
 ### :snake: Rule
 
@@ -227,6 +229,33 @@ Filter fusions called in DNA data by JuLI.
 #### Resources settings (`resources.yaml`)
 
 #RESOURCESSCHEMA__juli_filter#
+
+---
+
+## [juli_target_bed](https://github.com/hydra-genetics/fusions/blob/develop/workflow/scripts/juli_target_bed.py)
+Create a bed file for the `target_bed` of juli_call from the genes of all fusions in the COSMIC fusion export used by
+juli_annotate, plus `extra_genes`. Each gene (all transcripts in the refGene file) is padded and overlapping regions are
+merged. juli_filter with `cosmic_filter` only keeps fusions where both genes are part of the same COSMIC fusion, so
+both breakpoints of every reported fusion lie inside this bed. Genes that COSMIC lists under an old symbol can be added
+with their current symbol in `extra_genes`; genes missing from the refGene file are listed in the log.
+
+### :snake: Rule
+
+#SNAKEMAKE_RULE_SOURCE__juli__juli_target_bed#
+
+#### :left_right_arrow: input / output files
+
+#SNAKEMAKE_RULE_TABLE__juli__juli_target_bed#
+
+### :wrench: Configuration
+
+#### Software settings (`config.yaml`)
+
+#CONFIGSCHEMA__juli_target_bed#
+
+#### Resources settings (`resources.yaml`)
+
+#RESOURCESSCHEMA__juli_target_bed#
 
 ---
 

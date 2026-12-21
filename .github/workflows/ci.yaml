@@ -34,7 +34,7 @@ concurrency:
 jobs:
   lint:
     name: Lint workflow
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python 3.8
@@ -51,7 +51,7 @@ jobs:
 
   pycodestyle:
     name: pycodestyle
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     steps:
       - uses: actions/checkout@v4
       - name: Set up Python 3.8
@@ -87,7 +87,7 @@ jobs:
 
   dry-run:
     name: Snakemake dry run
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     needs: [lint, pycodestyle, snakefmt]
     steps:
       - uses: actions/checkout@v4
@@ -109,7 +109,7 @@ jobs:
 
   pytest:
     name: pytest
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     needs: [dry-run]
     steps:
       - uses: actions/checkout@v4
@@ -130,7 +130,7 @@ jobs:
 
   compatibility:
     name: Compatibility test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     needs: [dry-run]
     steps:
       - name: Get branch names
@@ -145,8 +145,6 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             requirements.test.txt
-      - name: Add conda to system path
-        run: echo $CONDA/bin >> $GITHUB_PATH
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
@@ -157,7 +155,7 @@ jobs:
 
   integration:
     name: Integration test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest (26.04) has no Python 3.8 build
     needs: [pytest, compatibility]
     if: github.event_name == 'workflow_dispatch'
     steps:

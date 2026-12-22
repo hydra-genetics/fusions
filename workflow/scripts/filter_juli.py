@@ -10,9 +10,12 @@ def parse_regions(regions):
     """Regions given as "chr:pos" or "chr:start-end", returned as (chrom without chr prefix, start, end)."""
     parsed = []
     for region in regions or []:
-        chrom, positions = region.rsplit(":", 1)
-        start, _, end = positions.replace(",", "").partition("-")
-        parsed.append((re.sub(r"^chr", "", chrom), int(start), int(end or start)))
+        try:
+            chrom, positions = region.rsplit(":", 1)
+            start, _, end = positions.replace(",", "").partition("-")
+            parsed.append((re.sub(r"^chr", "", chrom), int(start), int(end or start)))
+        except ValueError:
+            raise ValueError(f"invalid any_partner_skip_regions entry {region!r}: expected chr:pos or chr:start-end") from None
     return parsed
 
 

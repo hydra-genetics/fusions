@@ -164,3 +164,10 @@ class TestUnitUtils(unittest.TestCase):
         )
 
         self.assertEqual(filtered_fusions, [rows[1]])
+
+    def test_filter_fusions_any_partner_skip_regions_malformed(self):
+
+        fusions = ".tests/units/juli/juli_test.any_partner.annotated.txt"
+        for region in ["chr7", "chr7:abc", "chr7:100-x"]:
+            with self.assertRaisesRegex(ValueError, f"invalid any_partner_skip_regions entry '{region}'"):
+                filter_fusions(open(fusions), open(self.tempfile[1], "w"), True, 0, 0, 0, {"ALK": [19]}, [region])

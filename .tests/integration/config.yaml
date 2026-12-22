@@ -61,6 +61,13 @@ juli_call:
   target_bed: "fusions/juli_target_bed/juli_target_bed.bed"
 
 juli_filter:
+  # also keep in-frame calls without COSMIC entry: 3' gene and introns of its break. New 5' partners are only
+  # found inside the target_bed of juli_call, so in practice use a genome-wide run or a bed that covers all genes
+  any_partner_introns:
+    ALK: [19]
+    BRAF: [7, 8, 9, 10]
+  any_partner_skip_regions:  # known artefact breakpoints, not kept by any_partner_introns
+    - "chr21:39879949-39879969"
   cosmic_filter: true  # keep only calls with a COSMIC annotation
   discordant_limit: 0
   split_reads_limit: 0

@@ -110,3 +110,64 @@ class TestUnitUtils(unittest.TestCase):
         ]
 
         self._test_filter_fusions(test_results, filtered_fusions)
+
+    def test_filter_fusions_any_partner(self):
+
+        fusions = ".tests/units/juli/juli_test.any_partner.annotated.txt"
+        with open(fusions) as fusion_file:
+            rows = fusion_file.readlines()
+
+        filtered_fusions = filter_fusions(
+            open(fusions),
+            open(self.tempfile[1], "w"),
+            True,
+            0,
+            0,
+            0,
+            {"ALK": [19], "BRAF": [7, 8, 9, 10], "NRG1": []},
+        )
+
+        # Kept: TNFAIP6->ALK (intron 19), PRPF4B->BRAF (Possible_Inframe, intron 7), CDH7->NRG1 (any intron).
+        # Dropped: LRRC6->ALK (intron 1), SH2B2->BRAF (Outframe), BRAF->PRPF4B (BRAF as 5' gene), Flanking 5' partner.
+        self.assertEqual(filtered_fusions, [rows[1], rows[3], rows[7]])
+
+        filtered_fusions = filter_fusions(open(fusions), open(self.tempfile[1], "w"), True, 0, 0, 0)
+
+        self.assertEqual(filtered_fusions, [])
+
+        filtered_fusions = filter_fusions(
+            open(fusions),
+            open(self.tempfile[1], "w"),
+            True,
+            0,
+            0,
+            15,
+            {"ALK": [19], "BRAF": [7, 8, 9, 10], "NRG1": []},
+        )
+
+        self.assertEqual(filtered_fusions, [rows[1], rows[7]])
+
+    def test_filter_fusions_any_partner_skip_regions(self):
+
+        fusions = ".tests/units/juli/juli_test.any_partner.annotated.txt"
+        with open(fusions) as fusion_file:
+            rows = fusion_file.readlines()
+        introns = {"ALK": [19], "BRAF": [7, 8, 9, 10], "ERG": [3]}
+
+        filtered_fusions = filter_fusions(open(fusions), open(self.tempfile[1], "w"), True, 0, 0, 0, introns)
+
+        self.assertEqual(filtered_fusions, [rows[1], rows[3], rows[8]])
+
+        # SPEF2->ERG at the ERG artefact position (given with and without chr prefix) and PRPF4B->BRAF on chr6 are skipped
+        filtered_fusions = filter_fusions(
+            open(fusions), open(self.tempfile[1], "w"), True, 0, 0, 0, introns, ["21:39879949-39879969", "chr6:4000000"]
+        )
+
+        self.assertEqual(filtered_fusions, [rows[1]])
+
+    def test_filter_fusions_any_partner_skip_regions_malformed(self):
+
+        fusions = ".tests/units/juli/juli_test.any_partner.annotated.txt"
+        for region in ["chr7", "chr7:abc", "chr7:100-x"]:
+            with self.assertRaisesRegex(ValueError, f"invalid any_partner_skip_regions entry '{region}'"):
+                filter_fusions(open(fusions), open(self.tempfile[1], "w"), True, 0, 0, 0, {"ALK": [19]}, [region])

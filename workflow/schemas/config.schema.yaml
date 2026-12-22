@@ -245,6 +245,23 @@ properties:
     type: object
     description: parameters for juli_filter
     properties:
+      any_partner_introns:
+        type: object
+        description: >
+          keep in-frame fusions without a cosmic entry when the 3' gene is a key of this map and its break is in one of
+          the listed introns (an empty list allows any intron), e.g. {ALK: [19], BRAF: [7, 8, 9, 10]}; intron numbers
+          follow the transcript in JuLI's InfoA/InfoB annotation (default = {}, none kept)
+        additionalProperties:
+          type: array
+          items:
+            type: integer
+      any_partner_skip_regions:
+        type: array
+        description: >
+          regions given as "chr:pos" or "chr:start-end", e.g. known artefact breakpoints; a fusion with a break in one of
+          them is not kept by any_partner_introns (fusions with a cosmic entry are not affected) (default = [])
+        items:
+          type: string
       benchmark_repeats:
         type: integer
         description: set number of times benchmark should be repeated
